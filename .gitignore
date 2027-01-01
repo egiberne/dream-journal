@@ -1,5 +1,9 @@
+# Ignore files
 logs
 *.log
-node_modules/
 .env
 .zip
+
+# Ignore directories
+archive/
+node_modules/
