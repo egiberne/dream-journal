@@ -24,6 +24,27 @@ app.use(express.static(join(__dirname, 'public')));
 // API Routes
 app.use('/api/dreams', dreamsRouter);
 
+// health endpoint
+app.get('/health', async (req, res) => {
+  try {
+    await pool.query('SELECT 1');
+    res.status(200).json({
+      status: 'success',
+      service: 'ok',
+      db: 'connected',
+      uptime: process.uptime()
+    });
+  } catch (err) {
+    res.status(503).json({
+      status: 'failure',
+      service: 'ko',
+      db: 'disconnected',
+      message: err.message,
+      uptime: process.uptime()
+    })
+  }
+})
+
 // Initialize database then start server
 initDatabase().then(() => {
   app.listen(PORT, () => {
