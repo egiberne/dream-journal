@@ -28,7 +28,7 @@ app.use('/api/dreams', dreamsRouter);
 // health endpoint v1
 app.get('/healthv1', async (req, res) => {
   try {
-    await pool.query('SELECT 1');
+    await pool.query('SELECT * FROM dreams LIMIT 1');
     res.json({
       status: 'ok',
       db: 'connected',
@@ -48,7 +48,7 @@ app.get('/healthv1', async (req, res) => {
 // health endpoint v2
 app.get('/healthv2', async (req, res) => {
   try {
-    await pool.query('SELECT 1');
+    await pool.query('SELECT * FROM dreams LIMIT 1');
     res.status(200).json({
       status: 'success',
       service: 'ok',
